@@ -62,7 +62,7 @@ Aplicação Front-end desenvolvida para o desafio da disciplina **FIAP (11AOJR)*
 ### Pré-requisitos
 
 - Node.js 20+
-- O projeto [`vocab-bff-api`](../vocab-bff-api) em execução local na porta `3333` (pode rodar sem chave de LLM usando o modo de fallback curado).
+- O projeto [`vocab-bff-api`](https://github.com/edsonjunior1/vocab-bff-api) em execução local na porta `3333` (pode rodar sem chave de LLM usando o modo de fallback curado).
 
 ### Passo a passo
 
@@ -113,7 +113,7 @@ npm run preview     # Pré-visualiza o bundle de produção localmente
 
 ### Vercel
 
-1. Suba esta pasta (`vocab-web-app`) para um repositório público próprio no GitHub.
+1. Faça um fork deste repositório (ou publique uma cópia no seu GitHub).
 2. Acesse o painel da **Vercel**, importe o repositório e mantenha o preset **Vite** (`Build Command: npm run build`, `Output Directory: dist`).
 3. Em **Environment Variables**, cadastre:
    - `VITE_API_URL` = URL pública do seu `vocab-bff-api` (ex: `https://vocab-bff-api.onrender.com`, sem barra no final).
@@ -129,7 +129,19 @@ npm run preview     # Pré-visualiza o bundle de produção localmente
 
 ## Métricas de Web Vitals (Lighthouse)
 
-> Execute a auditoria em **aba anônima** contra a URL de produção para **Mobile** e **Desktop** e salve os arquivos em `docs/` para exibição automática abaixo.
+Auditoria feita com o Lighthouse 13.7.0 (linha de comando, Chrome headless) contra a URL de produção.
+
+| Métrica | Mobile | Desktop |
+| :--- | :--- | :--- |
+| Performance | 100 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+| FCP | 1,2 s | 0,3 s |
+| LCP | 1,2 s | 0,3 s |
+| TBT | 0 ms | 0 ms |
+| CLS | 0 | 0 |
+| Speed Index | 1,8 s | 0,5 s |
 
 ### Relatórios Visuais
 
@@ -138,7 +150,7 @@ npm run preview     # Pré-visualiza o bundle de produção localmente
 | **Mobile** | ![Lighthouse Mobile](./docs/lighthouse-mobile.png) |
 | **Desktop** | ![Lighthouse Desktop](./docs/lighthouse-desktop.png) |
 
-- Relatório completo em PDF *(opcional)*: [docs/lighthouse-report.pdf](./docs/lighthouse-report.pdf)
+- Relatório completo em PDF (perfil Mobile): [docs/lighthouse-report.pdf](./docs/lighthouse-report.pdf)
 
 ### Explicação Técnica das Métricas Avaliadas
 
