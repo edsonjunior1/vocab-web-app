@@ -6,7 +6,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-18181b?style=flat-square&logo=tailwindcss)
 ![Lighthouse Target](https://img.shields.io/badge/Lighthouse-95--100-15803d?style=flat-square&logo=lighthouse)
 
-Aplicação Front-end desenvolvida para o desafio da disciplina **FIAP (11AOJR)** para prática de vocabulário em inglês por nível CEFR (`A2` a `C1`) e tema (`General`, `Technology`, `Business`, `Travel`, `Daily`), consumindo o BFF [`vocab-bff-api`](https://github.com/SEU-USUARIO/vocab-bff-api) com foco em resiliência, acessibilidade e pontuação máxima no **Google Lighthouse**.
+Aplicação Front-end desenvolvida para o desafio da disciplina **FIAP (11AOJR)** para prática de vocabulário em inglês por nível CEFR (`A2` a `C1`) e tema (`General`, `Technology`, `Business`, `Travel`, `Daily`), consumindo o BFF [`vocab-bff-api`](https://github.com/edsonjunior1/vocab-bff-api) com foco em resiliência, acessibilidade e pontuação máxima no **Google Lighthouse**.
 
 ---
 
@@ -14,16 +14,21 @@ Aplicação Front-end desenvolvida para o desafio da disciplina **FIAP (11AOJR)*
 
 | Nome Completo | RM |
 | :--- | :--- |
-| *Preencher Nome Completo 1* | *RM000000* |
-| *Preencher Nome Completo 2* | *RM000000* |
+| **Edson Ascendino dos Santos Junior** | RM370578 |
+| Bryan de Almeida Gonçalves | RM372929 |
+| Heinar Kuulme Neto | RM370875 |
+| Karine Haubert Cagliari | RM373548 |
+| Thiago Augusto Lopes Alvim | RM373201 |
+| Vitor Hugo de Souza Mascarenhas | RM371243 |
 
 ---
 
 ## Demonstração
 
-- **Aplicação em Produção (Front-end):** `https://seu-app.vercel.app` *(atualizar após deploy)*
-- **API BFF em Produção (`/ask`):** `https://sua-api.onrender.com/ask` *(atualizar após deploy)*
-- **Repositório da API (`vocab-bff-api`):** `https://github.com/SEU-USUARIO/vocab-bff-api` *(atualizar após push)*
+- **Aplicação em Produção (Front-end):** https://vocab-web-app-liard.vercel.app
+- **API BFF em Produção (`/ask`):** https://vocab-bff-api.onrender.com/ask
+  *(plano gratuito do Render: a primeira requisição após inatividade pode demorar)*
+- **Repositório da API (`vocab-bff-api`):** https://github.com/edsonjunior1/vocab-bff-api
 
 ---
 
@@ -64,7 +69,7 @@ Aplicação Front-end desenvolvida para o desafio da disciplina **FIAP (11AOJR)*
 1. Clone este repositório e acesse a pasta:
 
 ```bash
-git clone https://github.com/SEU-USUARIO/vocab-web-app.git
+git clone https://github.com/edsonjunior1/vocab-web-app.git
 cd vocab-web-app
 ```
 
