@@ -48,6 +48,14 @@ function writeSessionBatch(filters: FilterState, words: WordItem[]): void {
   }
 }
 
+function removeSessionBatch(filters: FilterState): void {
+  try {
+    sessionStorage.removeItem(getSessionCacheKey(filters));
+  } catch {
+    // Ignore storage restriction errors
+  }
+}
+
 export function useVocabulary() {
   const [filters, setFiltersState] = useState<FilterState>(readInitialFilters);
   const [words, setWords] = useState<WordItem[]>(() => {
@@ -100,7 +108,12 @@ export function useVocabulary() {
 
         setWords(result.words);
         setSource(result.source);
-        writeSessionBatch(targetFilters, result.words);
+        // Fallback batches are temporary: keeping them would hide the API's recovery
+        if (result.source?.startsWith('fallback-')) {
+          removeSessionBatch(targetFilters);
+        } else {
+          writeSessionBatch(targetFilters, result.words);
+        }
         setCooldownSeconds(COOLDOWN_SECONDS);
         setRateLimitSeconds(0);
       } catch (err) {

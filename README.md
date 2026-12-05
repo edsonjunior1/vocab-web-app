@@ -37,7 +37,7 @@ Aplicação Front-end desenvolvida para o desafio da disciplina **FIAP (11AOJR)*
 - **Defesa contra abuso no cliente:**
   - Cancelamento automático de requisições concorrentes via `AbortController`.
   - Bloqueio de controles durante carregamento + **cooldown visual de 5 segundos** após cada geração.
-  - Cache em `sessionStorage` para evitar novas requisições à API ao recarregar a página (`F5`).
+  - Cache em `sessionStorage` para evitar novas requisições à API ao recarregar a página (`F5`). Lotes de fallback não são guardados, para que a página volte a consultar a API.
   - Validação defensiva do payload recebido com **Zod**.
   - Aviso informativo após `4s` cobrindo eventuais *cold starts* do servidor gratuito (Render), além de tratamento explícito de `429 Too Many Requests` com contagem regressiva.
   - Badge discreto exibindo a origem dos dados (`X-Data-Source`: IA, Cache da API, Cache da sessão ou Fallback).
