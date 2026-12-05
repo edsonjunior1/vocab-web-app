@@ -28,8 +28,8 @@ export function FilterBar({
   onChangeFilters,
   onRefresh,
 }: FilterBarProps) {
-  const isButtonDisabled =
-    isLoading || cooldownSeconds > 0 || rateLimitSeconds > 0;
+  const areFiltersDisabled = isLoading || rateLimitSeconds > 0;
+  const isButtonDisabled = areFiltersDisabled || cooldownSeconds > 0;
 
   let buttonLabel = 'Gerar novas palavras';
   if (isLoading) {
@@ -56,7 +56,7 @@ export function FilterBar({
           <select
             id="level-select"
             value={filters.level}
-            disabled={isLoading}
+            disabled={areFiltersDisabled}
             onChange={(e) =>
               onChangeFilters({ level: e.target.value as Level })
             }
@@ -80,7 +80,7 @@ export function FilterBar({
           <select
             id="topic-select"
             value={filters.topic}
-            disabled={isLoading}
+            disabled={areFiltersDisabled}
             onChange={(e) =>
               onChangeFilters({ topic: e.target.value as Topic })
             }
@@ -104,7 +104,7 @@ export function FilterBar({
           <select
             id="count-select"
             value={filters.count}
-            disabled={isLoading}
+            disabled={areFiltersDisabled}
             onChange={(e) =>
               onChangeFilters({ count: Number(e.target.value) as WordCount })
             }

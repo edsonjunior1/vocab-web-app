@@ -175,7 +175,7 @@ export function useVocabulary() {
 
   const updateFilters = useCallback(
     (patch: Partial<FilterState>) => {
-      if (isLoading) return;
+      if (isLoading || rateLimitSeconds > 0) return;
       const nextFilters: FilterState = {
         ...filters,
         ...patch,
@@ -193,10 +193,13 @@ export function useVocabulary() {
         setIsLoading(true);
         setIsSlowLoad(false);
         setError(null);
+        // Drop the previous batch so a failed fetch never shows it under the new filters
+        setWords([]);
+        setSource(null);
       }
       setFiltersState(nextFilters);
     },
-    [isLoading, filters, clearSlowTimer],
+    [isLoading, rateLimitSeconds, filters, clearSlowTimer],
   );
 
   const refreshWords = useCallback(() => {
