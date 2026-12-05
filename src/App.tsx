@@ -112,6 +112,8 @@ export default function App() {
             savedCurrentCount={savedCurrentCount}
             totalSavedCount={savedWords.length}
             source={source}
+            isLoading={isLoading}
+            expectedCount={filters.count}
           />
 
           <FeedbackBanner

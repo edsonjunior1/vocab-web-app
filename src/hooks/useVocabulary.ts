@@ -48,6 +48,14 @@ function writeSessionBatch(filters: FilterState, words: WordItem[]): void {
   }
 }
 
+function removeSessionBatch(filters: FilterState): void {
+  try {
+    sessionStorage.removeItem(getSessionCacheKey(filters));
+  } catch {
+    // Ignore storage restriction errors
+  }
+}
+
 export function useVocabulary() {
   const [filters, setFiltersState] = useState<FilterState>(readInitialFilters);
   const [words, setWords] = useState<WordItem[]>(() => {
@@ -100,7 +108,12 @@ export function useVocabulary() {
 
         setWords(result.words);
         setSource(result.source);
-        writeSessionBatch(targetFilters, result.words);
+        // Fallback batches are temporary: keeping them would hide the API's recovery
+        if (result.source?.startsWith('fallback-')) {
+          removeSessionBatch(targetFilters);
+        } else {
+          writeSessionBatch(targetFilters, result.words);
+        }
         setCooldownSeconds(COOLDOWN_SECONDS);
         setRateLimitSeconds(0);
       } catch (err) {
@@ -175,7 +188,7 @@ export function useVocabulary() {
 
   const updateFilters = useCallback(
     (patch: Partial<FilterState>) => {
-      if (isLoading) return;
+      if (isLoading || rateLimitSeconds > 0) return;
       const nextFilters: FilterState = {
         ...filters,
         ...patch,
@@ -193,10 +206,13 @@ export function useVocabulary() {
         setIsLoading(true);
         setIsSlowLoad(false);
         setError(null);
+        // Drop the previous batch so a failed fetch never shows it under the new filters
+        setWords([]);
+        setSource(null);
       }
       setFiltersState(nextFilters);
     },
-    [isLoading, filters, clearSlowTimer],
+    [isLoading, rateLimitSeconds, filters, clearSlowTimer],
   );
 
   const refreshWords = useCallback(() => {

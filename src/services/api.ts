@@ -31,17 +31,18 @@ export class ApiError extends Error {
 
 export interface FetchVocabularyResult {
   words: WordItem[];
-  source: ApiDataSource;
+  /** null when the API did not report a recognized origin */
+  source: ApiDataSource | null;
 }
 
-function parseDataSourceHeader(headerValue: string | null): ApiDataSource {
+function parseDataSourceHeader(headerValue: string | null): ApiDataSource | null {
   if (
     headerValue &&
     (API_DATA_SOURCES as readonly string[]).includes(headerValue)
   ) {
     return headerValue as ApiDataSource;
   }
-  return 'llm';
+  return null;
 }
 
 export async function fetchVocabulary(

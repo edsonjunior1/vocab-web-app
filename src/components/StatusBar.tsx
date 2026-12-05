@@ -9,6 +9,8 @@ interface StatusBarProps {
   savedCurrentCount: number;
   totalSavedCount: number;
   source: UiDataSource | null;
+  isLoading: boolean;
+  expectedCount: number;
 }
 
 const SOURCE_BADGE_MAP: Record<
@@ -48,11 +50,20 @@ export function StatusBar({
   savedCurrentCount,
   totalSavedCount,
   source,
+  isLoading,
+  expectedCount,
 }: StatusBarProps) {
   const progressPercent =
     totalCurrent > 0 ? Math.round((savedCurrentCount / totalCurrent) * 100) : 0;
 
-  const badge = source ? SOURCE_BADGE_MAP[source] : null;
+  // While loading, progress and badge stay invisible but keep their space (no layout shift)
+  const progressTotal = isLoading ? expectedCount : totalCurrent;
+  const placeholderClass = isLoading ? 'invisible' : '';
+  const badge = isLoading
+    ? SOURCE_BADGE_MAP['session-cache']
+    : source
+      ? SOURCE_BADGE_MAP[source]
+      : null;
 
   return (
     <div className="flex min-h-[48px] flex-wrap items-center justify-between gap-3">
@@ -99,16 +110,16 @@ export function StatusBar({
       </div>
 
       <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-        {totalCurrent > 0 && (
-          <div className="flex items-center gap-2.5">
+        {progressTotal > 0 && (
+          <div className={`flex items-center gap-2.5 ${placeholderClass}`}>
             <span className="text-xs font-medium text-zinc-600 tabular-nums dark:text-zinc-400">
-              Progresso: {savedCurrentCount}/{totalCurrent} salvas
+              Progresso: {savedCurrentCount}/{progressTotal} salvas
             </span>
             <div
               role="progressbar"
               aria-label="Progresso de palavras salvas no lote atual"
               aria-valuemin={0}
-              aria-valuemax={totalCurrent}
+              aria-valuemax={progressTotal}
               aria-valuenow={savedCurrentCount}
               className="h-1.5 w-20 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
             >
@@ -123,7 +134,7 @@ export function StatusBar({
         {badge && (
           <div
             data-testid="data-source-badge"
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+            className={`inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 ${placeholderClass}`}
           >
             <span
               className={`h-2 w-2 rounded-full ${badge.dotClass}`}
