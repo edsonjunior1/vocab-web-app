@@ -14,12 +14,9 @@ Aplicação Front-end desenvolvida para o desafio da disciplina **FIAP (11AOJR)*
 
 | Nome Completo | RM |
 | :--- | :--- |
-| **Edson Ascendino dos Santos Junior** | RM370578 |
+| Edson Ascendino dos Santos Junior | RM370578 |
 | Bryan de Almeida Gonçalves | RM372929 |
 | Heinar Kuulme Neto | RM370875 |
-| Karine Haubert Cagliari | RM373548 |
-| Thiago Augusto Lopes Alvim | RM373201 |
-| Vitor Hugo de Souza Mascarenhas | RM371243 |
 
 ---
 
